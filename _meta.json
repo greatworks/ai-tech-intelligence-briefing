@@ -1,0 +1,20 @@
+{
+  "slug": "ai-tech-intelligence-briefing",
+  "displayName": "AI Tech Intelligence Briefing",
+  "summary": "Standalone daily AI/Tech news briefing generator. Pure Python, no subprocess, no workspace access.",
+  "tags": ["ai","tech","intelligence","openclaw","daily","news","curator","standalone"],
+  "license": "MIT",
+  "author": {
+    "handle": "greatworks",
+    "name": "Wukong"
+  },
+  "version": "1.0.3",
+  "changelog": "v1.0.3 - Complete security rewrite:\n- Removed all OPENCLAW_WORKSPACE references\n- Removed subprocess calls to other skills\n- Standalone implementation with no external skill dependencies\n- Writes only to configured output directory or cwd\n- Updated SKILL.md to accurately reflect behavior",
+  "securityNotes": {
+    "networkAccess": "Read-only HTTP GET to public RSS/API endpoints",
+    "fileSystem": "Writes only to output dir (configurable, defaults to cwd)",
+    "subprocessCalls": "None",
+    "workspaceAccess": "None",
+    "apiKeyRequirements": "None"
+  }
+}

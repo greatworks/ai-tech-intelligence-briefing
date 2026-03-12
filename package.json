@@ -1,0 +1,50 @@
+{
+  "name": "ai-tech-intelligence-briefing",
+  "version": "1.0.3",
+  "description": "Daily AI/Tech news aggregation with secure, read-only data fetching",
+  "license": "MIT",
+  "main": "scripts/briefing.py",
+  "type": "commonjs",
+  "scripts": {
+    "briefing": "python scripts/briefing.py generate",
+    "fetch": "python scripts/briefing.py fetch",
+    "save": "python scripts/briefing.py save",
+    "test": "python -m pytest tests/"
+  },
+  "keywords": [
+    "ai",
+    "tech",
+    "news",
+    "briefing",
+    "intelligence",
+    "openclaw",
+    "curator",
+    "aggregator"
+  ],
+  "author": "Sun Wukong @greatworks <sunwukong@openclaw.ai>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/greatworks/clawhub-skills/tree/main/ai-tech-intelligence-briefing"
+  },
+  "bugs": {
+    "url": "https://github.com/greatworks/clawhub-skills/issues"
+  },
+  "dependencies": {
+    "requests>=2.31.0": "Python package for HTTP requests"
+  },
+  "devDependencies": {},
+  "engines": {
+    "python": ">=3.8"
+  },
+  "openclaw": {
+    "requires": {
+      "bins": ["python3"],
+      "packages": ["requests"]
+    },
+    "security": {
+      "networkAccess": "read-only-news-sources",
+      "fileAccess": "local-only",
+      "privilegedOperations": false
+    }
+  }
+}
