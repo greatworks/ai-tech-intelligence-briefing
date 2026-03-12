@@ -1,8 +1,7 @@
 {
   "name": "ai-tech-intelligence-briefing",
-  "version": "1.0.3",
-  "description": "Daily AI/Tech news aggregation with secure, read-only data fetching",
-  "license": "MIT",
+  "version": "1.1.0",
+  "description": "Daily AI/Tech Intelligence Briefing - Bilingual version with standalone Python implementation",
   "main": "scripts/briefing.py",
   "type": "commonjs",
   "scripts": {
@@ -19,32 +18,70 @@
     "intelligence",
     "openclaw",
     "curator",
-    "aggregator"
+    "aggregator",
+    "bilingual",
+    "chinese"
   ],
-  "author": "Sun Wukong @greatworks <sunwukong@openclaw.ai>",
+  "author": "Sun Wukong @greatworks",
   "repository": {
     "type": "git",
-    "url": "https://github.com/greatworks/clawhub-skills/tree/main/ai-tech-intelligence-briefing"
+    "url": "https://github.com/greatworks/ai-tech-intelligence-briefing"
   },
   "bugs": {
-    "url": "https://github.com/greatworks/clawhub-skills/issues"
+    "url": "https://github.com/greatworks/ai-tech-intelligence-briefing/issues"
   },
   "dependencies": {
     "requests>=2.31.0": "Python package for HTTP requests"
   },
-  "devDependencies": {},
   "engines": {
     "python": ">=3.8"
   },
   "openclaw": {
+    "category": "utility",
+    "trigger": "daily briefing",
     "requires": {
       "bins": ["python3"],
       "packages": ["requests"]
     },
     "security": {
-      "networkAccess": "read-only-news-sources",
-      "fileAccess": "local-only",
-      "privilegedOperations": false
+      "networkAccess": {
+        "type": "read-only",
+        "domains": ["public-rss-sources", "news-apis"],
+        "purpose": "Fetch news headlines and summaries",
+        "dataCollected": "None - only reads public news data",
+        "outgoingConnections": [
+          {
+            "type": "HTTP GET",
+            "target": "Public RSS/API endpoints",
+            "purpose": "Retrieve news articles"
+          }
+        ]
+      },
+      "fileAccess": {
+        "read": [],
+        "write": ["configured-output-dir/briefings/*"],
+        "purpose": "Save briefing files to configured directory",
+        "workspaceAccess": false
+      },
+      "privilegedOperations": false,
+      "subprocessCalls": "None",
+      "apiKeyRequirements": "None",
+      "dataCollection": "None - does not collect or upload any user data"
     }
+  },
+  "i18n": {
+    "supportedLanguages": ["en", "zh"],
+    "defaultLanguage": "en"
+  },
+  "monetization": {
+    "donation": {
+      "paypal": "https://paypal.me/greatworks888"
+    },
+    "premiumIdeas": [
+      "Extended briefings with more sources",
+      "Custom topic filtering",
+      "Team collaboration features",
+      "API access for integration"
+    ]
   }
 }

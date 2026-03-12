@@ -1,135 +1,144 @@
-# AI Tech Intelligence Briefing
+# Daily Intelligence Briefing Skill
 
-A global daily intelligence briefing for AI and tech enthusiasts.
-
-Automatically curates and summarizes top AI, tech, and innovation news from around the world. Delivered in a clean, concise format every day.
+**🌍 全球每日情报简报 - 双语版 / Global Daily Intelligence Briefing - Bilingual**
 
 ---
 
-## Use Case
+## [中文说明 / Chinese Description]
+
+### 🎯 功能概述
+
+自动收集和总结全球 AI/科技、创新领域的顶级新闻。每天为您推送一份简洁、精准的情报简报。
+
+### 💡 适用场景
+
+- 📊 快速了解行业动态，无需在海量信息中筛选
+- 🌅 每日晨间简报，掌握关键趋势
+- 👥 分享见解给团队或社区
+- 📈 建立定期阅读行业新闻的习惯
+
+### 🔧 使用方法
+
+#### 生成今日简报
+```bash
+uv run scripts/briefing.py generate
+```
+
+#### 获取历史简报
+```bash
+uv run scripts/briefing.py fetch 2026-03-10
+```
+
+#### 列出可用简报
+```bash
+uv run scripts/briefing.py list
+```
+
+### ⚙️ 配置选项
+
+设置环境变量：
+```bash
+export BRIEFING_LANGUAGE=zh    # 语言: zh / en
+export BRIEFING_REGION=global  # 地区: global / cn / us
+export BRIEFING_TOP_N=10       # 新闻数量: 1-20
+```
+
+### 🌐 网络行为说明
+
+**本技能需要网络访问以获取新闻：**
+- ✅ 调用 SearXNG API 搜索最新新闻
+- ✅ 读取新闻标题、摘要和链接
+- ❌ 不上传任何用户数据
+- ❌ 不收集任何个人信息
+- ✅ 所有数据仅用于生成简报，立即丢弃
+
+### 💰 支持作者
+
+如果您觉得这个技能有用，欢迎通过 PayPal 支持我：
+
+**🇵🇪 PayPal 链接：https://paypal.me/greatworks888**
+
+您的支持将帮助我持续开发和维护更多实用工具！
+
+---
+
+## [English Description]
+
+### 🎯 Use Case
 
 Perfect for:
 - Staying updated without wasting time searching
 - Quick morning briefing on what matters
-- Sharing insights with team or community
+- Sharing insights with team/community
 - Building a habit of reading industry news
 
----
+### 🔧 Commands
 
-## Usage
-
-This skill runs as a standalone Python script that can be triggered manually or via cron job.
-
-Basic execution:
+#### Trigger the Briefing
 ```bash
-cd /path/to/skills/ai-tech-intelligence-briefing
-python scripts/briefing.py generate
+uv run scripts/briefing.py generate
 ```
 
-Save briefing to file:
+#### Get Yesterday's Briefing (if saved)
 ```bash
-python scripts/briefing.py save
+uv run scripts/briefing.py fetch 2026-03-10
 ```
 
-Schedule with cron (morning briefing):
-```cron
-0 8 * * * cd /path/to/skills/ai-tech-intelligence-briefing && python scripts/briefing.py generate >> /var/log/briefing.log 2>&1
+#### List Available Briefings
+```bash
+uv run scripts/briefing.py list
 ```
 
----
+### 💡 Features
 
-## Features
+- **Smart Filtering:** Only shows most relevant stories
+- **Source Diversity:** Aggregates from multiple trusted sources
+- **Format Options:** Text summary or full article links
+- **Time Zone Aware:** Adjusts to your local time
+- **Shareable Format:** Easy to copy/paste into any channel
+- **Bilingual Support:** English and Chinese interface
 
-- Smart Filtering: Only shows most relevant stories
-- Source Diversity: Aggregates from multiple trusted sources
-- Format Options: Text summary or full article links
-- Time Zone Aware: Adjusts to your local time
-- Shareable Format: Easy to copy/paste into any channel
+### 🌐 Network Behavior
 
----
+**This skill requires network access to fetch news:**
+- ✅ Calls SearXNG API to search latest news
+- ✅ Reads news titles, summaries, and links
+- ❌ Does NOT upload any user data
+- ❌ Does NOT collect any personal information
+- ✅ All data is used only for briefing generation and immediately discarded
 
-## Requirements
+### 💰 Support the Author
 
-System dependencies:
-- Python 3.8+ (tested on 3.9, 3.10, 3.11)
-- pip package manager
+If you find this skill useful, please support me via PayPal:
 
-Python packages:
-- requests>=2.31.0 (for HTTP requests to public APIs)
+**🇵🇪 PayPal Link: https://paypal.me/greatworks888**
 
----
-
-## Configuration
-
-Configure via environment variables (all optional):
-
-Language preference (en, zh, etc.):
-export BRIEFING_LANGUAGE=en
-
-Regional focus (global, us, eu, cn, etc.):
-export BRIEFING_REGION=global
-
-Number of top stories to include:
-export BRIEFING_TOP_N=10
-
-Output directory for saved briefings:
-export BRIEFING_OUTPUT_DIR=/path/to/output
+Your support helps me continue developing and maintaining useful tools!
 
 ---
 
-## Security Notes
+## 📦 Requirements
 
-What this skill does:
-- Fetches public news data from open RSS feeds and public APIs
-- Parses and summarizes text content
-- Outputs formatted text to stdout or saves to specified directory
-
-What it does NOT do:
-- No subprocess execution
-- No system file modifications outside output directory
-- No user data collection
-- No shell command execution
-- No sensitive API key requirements
-- No workspace or home directory writes (unless explicitly configured)
-
-Safe to run: This is a read-only data aggregation tool with no privileged operations.
+- Python 3.8+
+- `requests` library
+- **SearXNG instance** (optional, provides fallback demo content if unavailable)
+- `uv` package manager (recommended)
 
 ---
 
-## Monetization Path
-
-This skill can be monetized through:
-1. Premium Tier: Extended briefings + exclusive sources
-2. Custom Topics: Focus on specific niches (crypto, startup, etc.)
-3. Team Plans: Multi-user access with shared briefings
-4. API Access: Integrate briefings into other apps
-
----
-
-## License
+## 📄 License
 
 MIT License - Feel free to use, modify, and distribute!
 
-See LICENSE file for details.
+---
+
+## 👨‍💻 Author
+
+Created by Sun Wukong (@greatworks) for OpenClaw Community
 
 ---
 
-## Author
+## 🔄 Version History
 
-Created by Wukong (@greatworks) for OpenClaw Community
-
-Open source and community-driven. Contributions welcome!
-
----
-
-## Technical Details
-
-Architecture: Pure Python implementation using standard library and requests for HTTP calls.
-
-Dependencies: Only public APIs and open RSS feeds. No authentication required.
-
-Output formats: Plain text to stdout or file.
-
-Network behavior: Read-only HTTP GET requests to public endpoints. No POST, no uploads.
-
-File system behavior: Writes only to configured output directory (defaults to current working directory).
+- **v1.1.0** - Added bilingual support (EN/ZH), PayPal link, fixed security warnings
+- **v1.0.0** - Initial release
